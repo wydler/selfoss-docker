@@ -1,7 +1,7 @@
 ############################
 # Stage 1: Builder
 ############################
-FROM alpine:3.22.8@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS builder
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS builder
 
 ARG APP_FILE_HASH
 ARG APP_DL_PATH
@@ -23,7 +23,7 @@ RUN wget -q ${APP_DL_PATH} -O selfoss.zip \
 ############################
 # Stage 2: Runtime
 ############################
-FROM alpine:3.22.8@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
 ############################
 # Metadata
@@ -64,25 +64,25 @@ RUN apk add --no-cache \
         s6 \
         su-exec \
         nginx \
-        php82 \
-        php82-fpm \
-        php82-gd \
-        php82-curl \
-        php82-mbstring \
-        php82-tidy \
-        php82-session \
-        php82-xml \
-        php82-simplexml \
-        php82-xmlwriter \
-        php82-dom \
-        php82-pecl-imagick \
-        php82-pdo_mysql \
-        php82-pdo_pgsql \
-        php82-pdo_sqlite \
-        php82-iconv \
-        php82-tokenizer \
-        php82-xmlreader \
-        php82-ctype
+        php84 \
+        php84-fpm \
+        php84-gd \
+        php84-curl \
+        php84-mbstring \
+        php84-tidy \
+        php84-session \
+        php84-xml \
+        php84-simplexml \
+        php84-xmlwriter \
+        php84-dom \
+        php84-pecl-imagick \
+        php84-pdo_mysql \
+        php84-pdo_pgsql \
+        php84-pdo_sqlite \
+        php84-iconv \
+        php84-tokenizer \
+        php84-xmlreader \
+        php84-ctype
 
 ############################
 # Selfoss kopieren
