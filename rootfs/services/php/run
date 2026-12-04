@@ -1,2 +1,2 @@
 #!/bin/sh
-exec php-fpm82
+exec php-fpm84

@@ -14,7 +14,7 @@ For more information, visit the [selfoss project website](https://selfoss.aditu.
 - Based on Alpine Linux
 - Selfoss runtime kept up to date via the repository snapshot file
 - MySQL/MariaDB, PostgreSQL and SQLite support
-- Nginx and PHP 8.2 runtime stack
+- Nginx and PHP 8.4 runtime stack
 - Built with S6 for service supervision
 
 ## Tracked selfoss versions
