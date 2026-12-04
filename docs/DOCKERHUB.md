@@ -14,7 +14,7 @@ This image runs selfoss with:
 
 - Alpine Linux
 - Nginx
-- PHP 8.2
+- PHP 8.4
 - S6 service supervision
 - persistent data storage at `/selfoss/data`
 
@@ -26,7 +26,7 @@ The project keeps the embedded selfoss version in sync via the repository snapsh
 - Based on Alpine Linux
 - Updated selfoss runtime via the snapshot configuration
 - MySQL/MariaDB, PostgreSQL and SQLite support
-- Nginx and PHP 8.2 runtime stack
+- Nginx and PHP 8.4 runtime stack
 
 ## 🧩 Tracked selfoss versions
 
