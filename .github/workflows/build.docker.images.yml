@@ -141,6 +141,14 @@ jobs:
             image_tag="$RELEASE_TAG_NAME"
           elif [[ "$SOFTWARE_BUILD" == "snapshot" ]]; then
             image_tag="$SELFOSS_VERSION"
+            if [[ "$image_tag" =~ ^([0-9]+\.[0-9]+)([.-]|$) ]]; then
+              snapshot_latest="${BASH_REMATCH[1]}-latest"
+            else
+              echo "::error::Could not extract the version from snapshot image tag '$image_tag'."
+              exit 1
+            fi
+
+            echo "snapshot_latest=${REGISTRY_ACCOUNT}/${REGISTRY_REPO}:${snapshot_latest}" >> "$GITHUB_OUTPUT"
           elif [[ "$SOFTWARE_BUILD" == "compose" ]]; then
             image_tag="master-compose"
 
@@ -271,6 +279,12 @@ jobs:
           # Create or update the "latest" tag to point to the newly released image version.
           # This operation updates the manifest in the registry and preserves all platform variants.
           docker buildx imagetools create -t "${{ env.REGISTRY_ACCOUNT }}/${{ env.REGISTRY_REPO }}:latest" ${{ steps.tags.outputs.docker }}
+
+      - name: Promote snapshot image to version-specific latest
+        if: env.SOFTWARE_BUILD == 'snapshot'
+        shell: bash
+        run: |
+          docker buildx imagetools create -t "${{ steps.tags.outputs.snapshot_latest }}" ${{ steps.tags.outputs.docker }}
 
       - name: Update Docker Repository Description
         uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa  # v5.0.0
