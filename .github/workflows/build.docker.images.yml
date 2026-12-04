@@ -27,6 +27,10 @@ name: Build & publish docker images
 permissions:
   contents: read
 
+concurrency:
+  group: selfoss-docker-build-push
+  cancel-in-progress: false
+
 env:
   REGISTRY: ${{ vars.REGISTRY }}
   REGISTRY_ACCOUNT: ${{ vars.REGISTRY_ACCOUNT }}
