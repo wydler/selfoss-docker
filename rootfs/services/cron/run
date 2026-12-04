@@ -1,6 +1,6 @@
 #!/bin/sh
 
 while true; do
-  php82 -f /selfoss/cliupdate.php
+  php84 -f /selfoss/cliupdate.php
   sleep <CRON_PERIOD>
 done
