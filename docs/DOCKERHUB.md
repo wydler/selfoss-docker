@@ -33,7 +33,7 @@ The project keeps the embedded selfoss version in sync via the repository snapsh
 This repository tracks both the stable release and the current test version:
 
 - **Stable release:** `2.19`, defined in [`selfoss.release`](https://github.com/wydler/selfoss-docker/blob/master/selfoss.release)
-- **Test version (snapshot):** `2.20-3f56000`, defined in [`selfoss.snapshot`](https://github.com/wydler/selfoss-docker/blob/master/selfoss.snapshot)
+- **Test version (snapshot):** defined in [`selfoss.snapshot`](https://github.com/wydler/selfoss-docker/blob/master/selfoss.snapshot)
 
 Release builds use the stable version. Snapshot builds use the test version and its SHA256 checksum.
 
@@ -42,9 +42,10 @@ Release builds use the stable version. Snapshot builds use the test version and 
 Images are published to [`wydler/selfoss`](https://hub.docker.com/r/wydler/selfoss). The main tags are:
 
 - **`latest`**: The most recently published stable release
+- **`2.20-latest`**: The most recently published snapshot build for selfoss 2.20
 - **GitHub release tag**: Pins the image to that specific release
 
-Prereleases use their GitHub release tag and do not update `latest`. Automated snapshot builds use the test version from `selfoss.snapshot` as their tag (currently `2.20-3f56000`). The `master-compose` tag is reserved for the separate compose build.
+Prereleases use their GitHub release tag and do not update `latest`. Snapshot builds use the test version from `selfoss.snapshot` as their tag and update a version-specific latest tag (for example, `2.20-latest`) to the same image. The `master-compose` tag is reserved for the separate compose build.
 
 Check the [Docker Hub tags](https://hub.docker.com/r/wydler/selfoss/tags) page for currently available tags. For reproducible deployments, pin an image digest rather than relying on a mutable tag.
 

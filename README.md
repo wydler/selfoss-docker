@@ -22,7 +22,7 @@ For more information, visit the [selfoss project website](https://selfoss.aditu.
 This repository tracks two upstream versions:
 
 - Stable release: `2.19`, defined in [selfoss.release](selfoss.release)
-- Test version (snapshot): `2.20-3f56000`, defined in [selfoss.snapshot](selfoss.snapshot)
+- Test version (snapshot): defined in [selfoss.snapshot](selfoss.snapshot)
 
 The stable release is used for release builds. Snapshot builds use the test version and its SHA256 checksum.
 
@@ -31,9 +31,10 @@ The stable release is used for release builds. Snapshot builds use the test vers
 The image is published as [`wydler/selfoss`](https://hub.docker.com/r/wydler/selfoss). The main tags are:
 
 - `latest` — the most recently published stable release
+- `2.20-latest` — the most recently published snapshot build for selfoss 2.20
 - A version tag matching the corresponding GitHub release tag — use this to pin a specific release
 
-Prereleases use their GitHub release tag and do not update `latest`. Automated snapshot builds use the test version from `selfoss.snapshot` as their tag (currently `2.20-3f56000`). The `master-compose` tag is reserved for the separate compose build.
+Prereleases use their GitHub release tag and do not update `latest`. Snapshot builds use the test version from `selfoss.snapshot` as their tag and update a version-specific latest tag (for example, `2.20-latest`) to the same image. The `master-compose` tag is reserved for the separate compose build.
 
 See the [Docker Hub tags](https://hub.docker.com/r/wydler/selfoss/tags) page for tags currently available. For reproducible deployments, pin an image digest rather than relying on a mutable tag.
 
