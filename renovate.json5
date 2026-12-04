@@ -47,11 +47,9 @@
       ],
       draftPR: true,
       additionalBranchPrefix: 'docker/',
-      branchTopic: '{{depNameSanitized}}-{{newVersion}}',
+      branchTopic: '{{depNameSanitized}}-{{#if newVersion}}{{newVersion}}{{else}}{{currentValue}}-{{newDigest}}{{/if}}',
       commitMessageTopic: '{{depName}}',
-      commitMessageExtra: 'from {{currentVersion}} to {{newVersion}}',
-      // erlaubt nur gleiche Major.Minor (z.B. 3.22.x)
-      allowedVersions: "<3.23.0",
+      commitMessageExtra: '{{#if newVersion}}from {{currentVersion}} to {{newVersion}}{{else}}{{newValue}} from {{currentDigestShort}} to {{newDigestShort}}{{/if}}',
     },
     {
       // ===========================================================================
@@ -69,9 +67,8 @@
       ],
       draftPR: true,
       additionalBranchPrefix: 'github_action/',
-      branchTopic: '{{depNameSanitized}}-{{newVersion}}',
+      branchTopic: '{{depNameSanitized}}-{{#if newVersion}}{{newVersion}}{{else}}{{currentValue}}-{{newDigest}}{{/if}}',
       commitMessageTopic: '{{depName}}',
-      commitMessageExtra: 'from {{currentVersion}} to {{newVersion}}',
-    },
+      commitMessageExtra: '{{#if newVersion}}from {{currentVersion}} to {{newVersion}}{{else}}{{newValue}} from {{currentDigestShort}} to {{newDigestShort}}{{/if}}',
   ],
 }
