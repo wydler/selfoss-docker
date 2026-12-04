@@ -1,5 +1,5 @@
 ---
-name: Manage - Sync branches
+name: Manage - Sync repository branches
 
 "on":
   workflow_dispatch:
