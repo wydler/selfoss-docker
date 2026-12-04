@@ -12,8 +12,8 @@ permissions:
 
 
 jobs:
-  update_external_airflow_fork:
-    name: Sync hardware/selfoss master to upstream
+  update_external_upstream_fork:
+    name: Sync hardware/selfoss master to archive
     runs-on: ubuntu-latest
 
     steps:
