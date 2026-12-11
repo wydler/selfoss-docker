@@ -1,3 +1,3 @@
-VERSION=2.20-0a2fde5
-SHA256_HASH=40cd2f665b5e87ef073d2fbcec3e2e3b4b47f3ad024cb5265c32402666dce296
+VERSION=2.20-ec7a5dc
+SHA256_HASH=2b01fa4e83fcecd1f77b8e8ee377d9b89ec26e5a818136ebcbf948b1a0ea79b5
 URL=https://dl.cloudsmith.io/public/fossar/selfoss-git/raw/names/selfoss.zip/versions/${VERSION}/selfoss-${VERSION}.zip
